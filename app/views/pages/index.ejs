@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Desconto Progressivo</title>
+ 
+<style>
+.erro{
+    border: 2px solid red;
+}
+ 
+span{
+    color:red;
+}
+</style>
+ 
+</head>
+<body>
+ 
+<%
+let erroValidacao = {
+    nome:"",
+    cpf:"",
+    valorCompra:""
+};
+ 
+let msgErro = {
+    nome:"",
+    cpf:"",
+    valorCompra:""
+};
+ 
+if(erros){
+    erros.errors.forEach(function(erro){
+ 
+        if(erro.path == "nome"){
+            erroValidacao.nome = "erro";
+            msgErro.nome = erro.msg;
+        }
+ 
+        if(erro.path == "cpf"){
+            erroValidacao.cpf = "erro";
+            msgErro.cpf = erro.msg;
+        }
+ 
+        if(erro.path == "valorCompra"){
+            erroValidacao.valorCompra = "erro";
+            msgErro.valorCompra = erro.msg;
+        }
+ 
+    });
+}
+%>
+ 
+<h2>Sistema de Cálculo de Desconto Progressivo</h2>
+ 
+<form method="post" action="/index">
+ 
+    <label>Nome Completo:</label><br>
+    <input type="text"
+           name="nome"
+           value="<%= valores.nome %>"
+           class="<%= erroValidacao.nome %>">
+ 
+    <span><%= msgErro.nome %></span>
+ 
+    <br><br>
+ 
+    <label>CPF:</label><br>
+    <input type="text"
+           name="cpf"
+           value="<%= valores.cpf %>"
+           class="<%= erroValidacao.cpf %>">
+ 
+    <span><%= msgErro.cpf %></span>
+ 
+    <br><br>
+ 
+    <label>Valor da Compra:</label><br>
+    <input type="text"
+           name="valorCompra"
+           value="<%= valores.valorCompra %>"
+           class="<%= erroValidacao.valorCompra %>">
+ 
+    <span><%= msgErro.valorCompra %></span>
+ 
+    <br><br>
+ 
+    <input type="submit" value="Calcular">
+</form>
+ 
+<hr>
+ 
+<% if(retorno){ %>
+ 
+<h3>Resultado</h3>
+ 
+<p><strong>Nome:</strong> <%= retorno.nome %></p>
+ 
+<p><strong>CPF:</strong> <%= retorno.cpf %></p>
+ 
+<p><strong>Valor da Compra:</strong>
+R$ <%= retorno.valorCompra.toFixed(2).replace(".", ",") %>
+</p>
+ 
+<p><strong>Desconto Aplicado:</strong>
+<%= retorno.percentual %>%
+</p>
+ 
+<p><strong>Valor do Desconto:</strong>
+R$ <%= retorno.valorDesconto.toFixed(2).replace(".", ",") %>
+</p>
+ 
+<p><strong>Valor Final:</strong>
+R$ <%= retorno.valorFinal.toFixed(2).replace(".", ",") %>
+</p>
+ 
+<% } %>
+ 
+</body>
+</html>
+ 
